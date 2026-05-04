@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>My Recommendations</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+body{
+    font-family:'Poppins',sans-serif;
+    background:#f2f6fc;
+    margin:0;
+    padding:0;
+}
+
+header{
+    background:#1e3c72;
+    color:white;
+    padding:20px;
+    text-align:center;
+    font-size:26px;
+    font-weight:600;
+}
+
+.container{
+    max-width:900px;
+    margin:40px auto;
+    background:white;
+    padding:20px;
+    border-radius:12px;
+    box-shadow:0 5px 20px rgba(0,0,0,0.1);
+}
+
+h2{
+    text-align:center;
+    color:#1e3c72;
+    margin-bottom:30px;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:20px;
+}
+
+th, td{
+    padding:12px;
+    border:1px solid #ddd;
+    text-align:center;
+}
+
+th{
+    background:#1e3c72;
+    color:white;
+}
+
+tr:nth-child(even){
+    background:#f9f9f9;
+}
+
+tr:hover{
+    background:#e6f0ff;
+}
+
+.back{
+    text-align:center;
+    margin-top:20px;
+}
+
+.back a{
+    text-decoration:none;
+    color:#1e3c72;
+    font-weight:500;
+    font-size:16px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+My Recommendations
+</header>
+
+<div class="container">
+
+<h2>Recommendations from Examiners</h2>
+
+{% if recommendations %}
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Examiner</th>
+<th>Message</th>
+<th>Date</th>
+</tr>
+</thead>
+<tbody>
+{% for rec in recommendations %}
+<tr>
+<td>{{ rec.id }}</td>
+<td>{{ rec.examiner_name }}</td>
+<td>{{ rec.message }}</td>
+<td>{{ rec.created_at.strftime('%Y-%m-%d %H:%M') if rec.created_at else 'N/A' }}</td>
+</tr>
+{% endfor %}
+</tbody>
+</table>
+{% else %}
+<p style="text-align:center; font-size:16px; color:#555;">No recommendations available yet.</p>
+{% endif %}
+
+<div class="back">
+<a href="{{ url_for('student.dashboard') }}">⬅ Back to Dashboard</a>
+</div>
+
+</div>
+
+</body>
+</html>

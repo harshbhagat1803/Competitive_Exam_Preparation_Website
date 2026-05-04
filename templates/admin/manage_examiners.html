@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Examiners | Competitive Exam Portal</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #F2F8FC;
+            color: #0D2B4F;
+        }
+
+        /* NAVBAR */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: #00ABE4;
+            padding: 15px 50px;
+        }
+
+        nav h2 {
+            color: #FFFFFF;
+            font-size: 1.8rem;
+        }
+
+        nav a {
+            color: #FFFFFF;
+            margin-left: 20px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            color: #E9F1FA;
+        }
+
+        /* MAIN CONTAINER */
+        .container {
+            max-width: 1000px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 2rem;
+            color: #0D2B4F;
+        }
+
+        /* EXAMINER CARD */
+        .examiner-card {
+            background-color: #FFFFFF;
+            border-radius: 15px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            display: flex;
+            align-items: center;
+            padding: 20px 30px;
+            margin-bottom: 20px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .examiner-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        }
+
+        .examiner-icon {
+            font-size: 4rem;
+            color: #00ABE4;
+            margin-right: 20px;
+        }
+
+        .examiner-info h3 {
+            margin: 0 0 10px 0;
+            font-size: 1.5rem;
+        }
+
+        .examiner-info p {
+            margin: 5px 0;
+            font-size: 1rem;
+        }
+
+        .actions {
+            margin-top: 10px;
+        }
+
+        .actions a {
+            background-color: #00ABE4;
+            color: #fff;
+            padding: 8px 15px;
+            border-radius: 8px;
+            text-decoration: none;
+            margin-right: 10px;
+            transition: 0.3s;
+        }
+
+        .actions a:hover {
+            background-color: #007EA7;
+        }
+
+        footer {
+            background-color: #00ABE4;
+            color: #FFFFFF;
+            text-align: center;
+            padding: 20px;
+            margin-top: 50px;
+            font-size: 0.9rem;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 600px) {
+            .examiner-card {
+                flex-direction: column;
+                text-align: center;
+            }
+            .examiner-icon {
+                margin-bottom: 15px;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- NAVBAR -->
+    <nav>
+        <h2>Admin Dashboard</h2>
+        <div>
+            <a href="{{ url_for('admin.dashboard') }}">Home</a>
+            <a href="/logout">Logout</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <h1>Manage Examiners 👨‍🏫</h1>
+
+        <!-- Loop through all examiners -->
+        {% if examiners %}
+            {% for examiner in examiners %}
+            <div class="examiner-card">
+                <i class="fas fa-chalkboard-teacher examiner-icon"></i>
+                <div class="examiner-info">
+                    <h3>{{ examiner.name }}</h3>
+                    <p><strong>Email:</strong> {{ examiner.email }}</p>
+                    <!-- <p><strong>Username:</strong> {{ examiner.username }}</p> -->
+                    <p><strong>Role:</strong> Examiner</p>
+                    <div class="actions">
+                        <!-- <a href="{{ url_for('admin.edit_examiner', examiner_id=examiner.id) }}">Edit</a> -->
+                        <a href="{{ url_for('admin.delete_examiner', examiner_id=examiner.id) }}" onclick="return confirm('Are you sure you want to delete this examiner?')">Delete</a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        {% else %}
+            <p style="text-align:center; font-size:1.2rem;">No examiners found.</p>
+        {% endif %}
+    </div>
+
+    <footer>
+        &copy; 2026 Competitive Exam Portal. All rights reserved.
+    </footer>
+</body>
+</html>

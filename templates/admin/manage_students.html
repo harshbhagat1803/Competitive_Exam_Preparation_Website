@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Students | Competitive Exam Portal</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #F2F8FC;
+            color: #0D2B4F;
+        }
+
+        /* NAVBAR */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: #00ABE4;
+            padding: 15px 50px;
+        }
+
+        nav h2 {
+            color: #FFFFFF;
+            font-size: 1.8rem;
+        }
+
+        nav a {
+            color: #FFFFFF;
+            margin-left: 20px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            color: #E9F1FA;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 2rem;
+            color: #0D2B4F;
+        }
+
+        /* STUDENT CARD */
+        .student-card {
+            background-color: #FFFFFF;
+            border-radius: 15px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            display: flex;
+            align-items: center;
+            padding: 20px 30px;
+            margin-bottom: 20px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .student-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        }
+
+        .student-icon {
+            font-size: 4rem;
+            color: #00ABE4;
+            margin-right: 20px;
+        }
+
+        .student-info h3 {
+            margin: 0 0 10px 0;
+            font-size: 1.5rem;
+        }
+
+        .student-info p {
+            margin: 5px 0;
+            font-size: 1rem;
+        }
+
+        .actions {
+            margin-top: 10px;
+        }
+
+        .actions a {
+            background-color: #00ABE4;
+            color: #fff;
+            padding: 8px 15px;
+            border-radius: 8px;
+            text-decoration: none;
+            margin-right: 10px;
+            transition: 0.3s;
+        }
+
+        .actions a:hover {
+            background-color: #007EA7;
+        }
+
+        footer {
+            background-color: #00ABE4;
+            color: #FFFFFF;
+            text-align: center;
+            padding: 20px;
+            margin-top: 50px;
+            font-size: 0.9rem;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 600px) {
+            .student-card {
+                flex-direction: column;
+                text-align: center;
+            }
+            .student-icon {
+                margin-bottom: 15px;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- NAVBAR -->
+    <nav>
+        <h2>Admin Dashboard</h2>
+        <div>
+            <a href="{{ url_for('admin.dashboard') }}">Home</a>
+            <a href="/logout">Logout</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <h1>Manage Students 🎓</h1>
+
+        <!-- Loop through all students -->
+        {% if students %}
+            {% for student in students %}
+            <div class="student-card">
+                <i class="fas fa-user-graduate student-icon"></i>
+                <div class="student-info">
+                    <h3>{{ student.name }}</h3>
+                    <p><strong>Email:</strong> {{ student.email }}</p>
+                    <!-- <p><strong>Username:</strong> {{ student.username }}</p>
+                    <p><strong>Roll Number:</strong> {{ student.roll_number }}</p> -->
+                    <div class="actions">
+                        <a href="{{ url_for('admin.edit_student', student_id=student.id) }}">Edit</a>
+                        <a href="{{ url_for('admin.delete_student', student_id=student.id) }}" onclick="return confirm('Are you sure you want to delete this student?')">Delete</a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        {% else %}
+            <p style="text-align:center; font-size:1.2rem;">No students found.</p>
+        {% endif %}
+
+    </div>
+
+    <footer>
+        &copy; 2026 Competitive Exam Portal. All rights reserved.
+    </footer>
+</body>
+</html>

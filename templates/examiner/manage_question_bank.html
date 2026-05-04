@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Manage Question Bank</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+
+body{
+    font-family:Poppins;
+    background:linear-gradient(135deg,#0F4C81,#3FA9F5);
+    margin:0;
+    color:white;
+}
+
+.container{
+    width:90%;
+    margin:auto;
+    padding:30px;
+}
+
+h1{
+    text-align:center;
+    margin-bottom:30px;
+}
+
+/* exam cards */
+.exam-container{
+    display:flex;
+    justify-content:center;
+    gap:30px;
+    flex-wrap:wrap;
+    margin-bottom:40px;
+}
+
+.exam-card{
+    width:220px;
+    background:white;
+    color:black;
+    padding:30px;
+    text-align:center;
+    border-radius:12px;
+    cursor:pointer;
+    font-weight:600;
+    box-shadow:0 8px 20px rgba(0,0,0,0.3);
+    transition:0.3s;
+}
+
+.exam-card:hover{
+    transform:scale(1.08);
+}
+
+/* subject section */
+.subject-section{
+    display:none;
+    background:white;
+    color:black;
+    padding:30px;
+    border-radius:10px;
+    margin-bottom:40px;
+}
+
+.subject-section h3{
+    margin-bottom:20px;
+}
+
+select,input,button{
+    padding:10px;
+    margin:10px;
+    border-radius:6px;
+    border:1px solid #ccc;
+}
+
+button{
+    background:#0F4C81;
+    color:white;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#08345c;
+}
+
+/* table */
+table{
+    width:100%;
+    border-collapse:collapse;
+    background:white;
+    color:black;
+    border-radius:10px;
+    overflow:hidden;
+}
+
+th,td{
+    padding:12px;
+    text-align:center;
+}
+
+th{
+    background:#0F4C81;
+    color:white;
+}
+
+tr:nth-child(even){
+    background:#f2f2f2;
+}
+
+.delete-btn{
+    background:red;
+    color:white;
+    padding:6px 12px;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+.back-btn{
+    display:inline-block;
+    margin-top:20px;
+    background:black;
+    color:white;
+    padding:10px 20px;
+    text-decoration:none;
+    border-radius:8px;
+}
+
+</style>
+
+<script>
+function showSubjects(exam){
+    document.getElementById("exam_name").value = exam;
+    document.getElementById("subjectSection").style.display="block";
+}
+</script>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Manage Question Bank</h1>
+
+<!-- EXAM CARDS -->
+<div class="exam-container">
+    <div class="exam-card" onclick="showSubjects('MHCET')">MHCET</div>
+    <div class="exam-card" onclick="showSubjects('JEE')">JEE</div>
+    <div class="exam-card" onclick="showSubjects('NEET')">NEET</div>
+</div>
+
+<!-- SUBJECT + UPLOAD -->
+<div class="subject-section" id="subjectSection">
+    <h3>Upload Question Bank PDF</h3>
+    <form method="POST" enctype="multipart/form-data">
+        <input type="hidden" name="exam" id="exam_name">
+        <select name="subject">
+            <option value="Physics">Physics</option>
+            <option value="Chemistry">Chemistry</option>
+            <option value="Mathematics">Mathematics</option>
+            <option value="Biology">Biology</option>
+        </select>
+        <input type="file" name="pdf" required>
+        <button type="submit">Upload PDF</button>
+    </form>
+</div>
+
+<!-- EXISTING QUESTION BANKS -->
+<h2>Uploaded Question Banks</h2>
+
+<table>
+<tr>
+    <th>ID</th>
+    <th>Exam</th>
+    <th>Subject</th>
+    <th>PDF</th>
+    <th>Action</th>
+</tr>
+
+{% for q in question_banks %}
+<tr>
+    <td>{{ q['id'] }}</td>
+    <td>{{ q['exam'] }}</td>
+    <td>{{ q['subject'] }}</td>
+    <td>
+        <a href="{{ url_for('static', filename='question_pdfs/' + q['pdf_file']) }}" target="_blank">
+            View PDF
+        </a>
+    </td>
+    <td>
+        <a href="{{ url_for('examiner.delete_question', id=q['id']) }}">
+            <button class="delete-btn">Delete</button>
+        </a>
+    </td>
+</tr>
+{% endfor %}
+
+</table>
+
+<a href="{{ url_for('examiner.dashboard') }}" class="back-btn">Back to Dashboard</a>
+
+</div>
+
+</body>
+</html>

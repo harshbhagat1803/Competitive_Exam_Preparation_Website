@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Question Banks</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+body{
+    margin:0;
+    font-family:'Poppins',sans-serif;
+    background:#eef3f9;
+}
+
+/* HEADER */
+header{
+    background:#1e3c72;
+    color:white;
+    padding:20px;
+    text-align:center;
+    font-size:28px;
+    font-weight:600;
+}
+
+/* DASHBOARD / EXAMS */
+.dashboard{
+    padding:40px;
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(200px, 1fr));
+    gap:30px;
+}
+
+/* EXAM CARD */
+.exam-card{
+    background:white;
+    border-radius:12px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.15);
+    overflow:hidden;
+    text-align:center;
+    cursor:pointer;
+    transition:0.3s;
+}
+.exam-card:hover{
+    transform:translateY(-5px);
+}
+.exam-card img{
+    width:120px;
+    height:120px;
+    object-fit:cover;
+    margin-top:15px;
+    border-radius:10px;
+}
+.exam-card h3{
+    margin:15px 0 10px 0;
+    color:#1e3c72;
+}
+.exam-card p{
+    font-size:14px;
+    color:#555;
+    padding:0 10px 15px 10px;
+    line-height:1.4;
+}
+
+/* SUBJECT LIST */
+.subject-container{
+    display:none;
+    flex-direction:column;
+    gap:15px;
+    margin-top:20px;
+}
+.subject-card{
+    background:white;
+    border-radius:10px;
+    padding:15px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.1);
+    cursor:pointer;
+    transition:0.3s;
+    text-align:center;
+}
+.subject-card:hover{
+    background:#f0f4ff;
+}
+
+/* BACK BUTTON */
+.back-btn{
+    display:inline-block;
+    margin-bottom:20px;
+    padding:8px 15px;
+    background:#2196f3;
+    color:white;
+    border-radius:6px;
+    text-decoration:none;
+    font-weight:500;
+    cursor:pointer;
+}
+.back-btn:hover{
+    background:#1766b1;
+}
+
+/* FOOTER */
+footer{
+    text-align:center;
+    padding:15px;
+    background:#1e3c72;
+    color:white;
+    margin-top:40px;
+}
+</style>
+</head>
+<body>
+
+<header>
+🎓 Question Banks
+</header>
+
+<!-- Exam Cards -->
+<div class="dashboard" id="exam-list">
+    <!-- Fixed 3 exams -->
+    <div class="exam-card" onclick="showSubjects('MHCET')">
+        <img src="{{ url_for('static', filename='images/mhcet.jpg') }}">
+        <h3>MHT-CET</h3>
+        <p>Click to view subjects for MHT-CET</p>
+    </div>
+    <div class="exam-card" onclick="showSubjects('JEE')">
+        <img src="{{ url_for('static', filename='images/jee.jpg') }}">
+        <h3>JEE</h3>
+        <p>Click to view subjects for JEE</p>
+    </div>
+    <div class="exam-card" onclick="showSubjects('NEET')">
+        <img src="{{ url_for('static', filename='images/neet.jpg') }}">
+        <h3>NEET</h3>
+        <p>Click to view subjects for NEET</p>
+    </div>
+</div>
+
+<!-- Subject List -->
+<div class="dashboard subject-container" id="subject-list"
+     data-subjects='{{ subject_pdfs | tojson | safe }}'>
+    <a class="back-btn" onclick="backToExams()">← Back to Exams</a>
+    <div id="subjects"></div>
+</div>
+
+<footer>
+© 2026 Competitive Exam Portal
+</footer>
+
+<script>
+const subjectListDiv = document.getElementById('subject-list');
+let subjectData = {};
+try {
+    subjectData = JSON.parse(subjectListDiv.dataset.subjects);
+} catch(e){}
+
+function showSubjects(exam){
+    const examList = document.getElementById('exam-list');
+    const subjectsDiv = document.getElementById('subjects');
+
+    subjectsDiv.innerHTML = '';
+
+    if(subjectData[exam]){
+        subjectData[exam].forEach(subject => {
+            const card = document.createElement('div');
+            card.className = 'subject-card';
+            card.innerText = subject.name;
+            card.onclick = () => {
+                // Navigate to PDF page (adjust route as needed)
+                window.location.href = `/student/question_banks/${encodeURIComponent(exam)}/${encodeURIComponent(subject.name)}`;
+            };
+            subjectsDiv.appendChild(card);
+        });
+    } else {
+        subjectsDiv.innerHTML = '<p>No subjects found for this exam.</p>';
+    }
+
+    examList.style.display = 'none';
+    subjectListDiv.style.display = 'flex';
+}
+
+function backToExams(){
+    subjectListDiv.style.display = 'none';
+    document.getElementById('exam-list').style.display = 'grid';
+}
+</script>
+
+</body>
+</html>

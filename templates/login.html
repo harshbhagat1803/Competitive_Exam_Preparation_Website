@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | Competitive Exam Portal</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <style>
+        body {
+            background-color: #E9F1FA;
+            font-family: Arial, sans-serif;
+            margin: 0;
+            color: #0D2B4F;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 50px;
+            background-color: #00ABE4;
+        }
+
+        nav h2 {
+            color: #FFFFFF;
+            font-size: 1.8rem;
+        }
+
+        nav a {
+            color: #FFFFFF;
+            margin-left: 25px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: #E9F1FA;
+        }
+
+        .login-container {
+            max-width: 400px;
+            margin: 80px auto;
+            background-color: #FFFFFF;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .login-container h2 {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .login-container input, .login-container select {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            font-size: 1rem;
+        }
+
+        .login-container button {
+            width: 100%;
+            padding: 12px;
+            margin-top: 15px;
+            border: none;
+            background-color: #00ABE4;
+            color: white;
+            font-size: 1rem;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .login-container button:hover {
+            background-color: #0084b0;
+        }
+
+        .flash-message {
+            text-align: center;
+            padding: 10px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+        }
+
+        .flash-message.success { background-color: #d4edda; color: #155724; }
+        .flash-message.danger { background-color: #f8d7da; color: #721c24; }
+        .flash-message.warning { background-color: #fff3cd; color: #856404; }
+    </style>
+</head>
+<body>
+
+<nav>
+    <h2>Competitive Exam Portal</h2>
+    <div>
+        <a href="/">Home</a>
+        <a href="/about">About Us</a>
+        <a href="/faq">FAQs</a>
+    </div>
+</nav>
+
+<div class="login-container">
+    <h2>Login</h2>
+
+    <!-- Flash messages -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+          <div class="flash-message {{ category }}">{{ message }}</div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    <!-- Login Form -->
+    <form method="POST" action="{{ url_for('auth.login') }}">
+        <input type="email" name="email" placeholder="Email" required>
+        <input type="password" name="password" placeholder="Password" required>
+
+        <select name="role" required>
+            <option value="">Select Role</option>
+            <option value="admin">Admin</option>
+            <option value="examiner">Examiner</option>
+            <option value="student">Student</option>
+        </select>
+
+        <button type="submit">Login</button>
+    </form>
+</div>
+
+</body>
+</html>

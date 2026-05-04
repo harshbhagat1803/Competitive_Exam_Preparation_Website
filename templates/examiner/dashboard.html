@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Examiner Dashboard</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:linear-gradient(135deg,#0F4C81,#3FA9F5);
+min-height:100vh;
+color:white;
+}
+
+/* HEADER */
+
+header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:20px 50px;
+background:rgba(0,0,0,0.25);
+backdrop-filter:blur(6px);
+}
+
+header h1{
+font-size:30px;
+}
+
+/* LOGOUT BUTTON */
+
+.logout-btn{
+background:#ff4d4d;
+border:none;
+padding:10px 20px;
+border-radius:8px;
+color:white;
+cursor:pointer;
+font-weight:600;
+transition:0.3s;
+}
+
+.logout-btn:hover{
+transform:scale(1.1);
+background:#ff0000;
+}
+
+/* DASHBOARD */
+
+.dashboard{
+padding:50px;
+text-align:center;
+}
+
+/* SECTION TITLE */
+
+.section-title{
+font-size:28px;
+margin-bottom:40px;
+}
+
+/* EXAM CARDS CONTAINER */
+
+.exam-container{
+display:flex;
+justify-content:center;
+gap:40px;
+flex-wrap:wrap;
+margin-bottom:70px;
+}
+
+/* CARD */
+
+.exam-card{
+width:340px;
+background:white;
+border-radius:16px;
+overflow:hidden;
+box-shadow:0 15px 35px rgba(0,0,0,0.35);
+transition:0.4s;
+color:black;
+cursor:pointer;
+}
+
+.exam-card:hover{
+transform:translateY(-12px) scale(1.03);
+}
+
+/* IMAGE */
+
+.exam-card img{
+width:100%;
+height:230px;
+object-fit:cover;
+transition:0.4s;
+}
+
+.exam-card:hover img{
+transform:scale(1.08);
+}
+
+/* TITLE */
+
+.exam-card h3{
+padding:18px;
+font-size:20px;
+}
+
+/* ACTION BUTTONS */
+
+.actions{
+display:flex;
+justify-content:center;
+gap:30px;
+flex-wrap:wrap;
+}
+
+/* BUTTON */
+
+.action-btn{
+background:white;
+color:#0F4C81;
+padding:15px 35px;
+border-radius:10px;
+font-size:17px;
+font-weight:600;
+text-decoration:none;
+transition:0.3s;
+box-shadow:0 8px 20px rgba(0,0,0,0.3);
+}
+
+.action-btn:hover{
+background:#0F4C81;
+color:white;
+transform:scale(1.12);
+}
+
+/* ANIMATION */
+
+.fade-in{
+animation:fade 1s ease-in;
+}
+
+@keyframes fade{
+from{
+opacity:0;
+transform:translateY(25px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+/* RESPONSIVE */
+
+@media(max-width:900px){
+
+.exam-card{
+width:90%;
+}
+
+.actions{
+flex-direction:column;
+align-items:center;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+
+<h1>Examiner Dashboard</h1>
+
+<a href="{{ url_for('auth.logout') }}">
+<button class="logout-btn">Logout</button>
+</a>
+
+</header>
+
+<div class="dashboard fade-in">
+
+<h2 class="section-title">Popular Competitive Exams</h2>
+
+<div class="exam-container">
+
+<a href="{{ url_for('examiner.manage_question_bank') }}" style="text-decoration:none">
+<div class="exam-card">
+<img src="{{ url_for('static', filename='images/mhcet.jpg') }}">
+<h3>MHT-CET Exam</h3>
+</div>
+</a>
+
+<a href="{{ url_for('examiner.manage_question_bank') }}" style="text-decoration:none">
+<div class="exam-card">
+<img src="{{ url_for('static', filename='images/jee.jpg') }}">
+<h3>JEE Exam</h3>
+</div>
+</a>
+
+<a href="{{ url_for('examiner.manage_question_bank') }}" style="text-decoration:none">
+<div class="exam-card">
+<img src="{{ url_for('static', filename='images/neet.jpg') }}">
+<h3>NEET Exam</h3>
+</div>
+</a>
+
+</div>
+
+<h2 class="section-title">Examiner Controls</h2>
+
+<div class="actions">
+
+<a href="{{ url_for('examiner.view_students') }}" class="action-btn">
+View Students
+</a>
+
+<a href="{{ url_for('examiner.manage_question_bank') }}" class="action-btn">
+Manage Question Bank
+</a>
+
+<a href="/examiner/lectures" class="action-btn">Manage Lectures</a>
+
+<a href="{{ url_for('examiner.download_students') }}" class="action-btn">
+Download Student Report
+</a>
+
+<a href="{{ url_for('examiner.view_feedback') }}" class="action-btn">
+View Student Feedback
+</a>
+
+<a href="{{ url_for('examiner.give_recommendation') }}" class="action-btn">
+Give Recommendation
+</a>
+
+</div>
+
+</div>
+
+</body>
+</html>

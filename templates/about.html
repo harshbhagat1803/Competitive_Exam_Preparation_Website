@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us | Competitive Exam Portal</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <style>
+        body {
+            background-color: #E9F1FA;
+            font-family: Arial, sans-serif;
+            margin: 0;
+            color: #0D2B4F;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 50px;
+            background-color: #00ABE4;
+        }
+
+        nav h2 {
+            color: #FFFFFF;
+            font-size: 1.8rem;
+        }
+
+        nav a {
+            color: #FFFFFF;
+            margin-left: 25px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: #E9F1FA;
+        }
+
+        .about-container {
+            max-width: 900px;
+            margin: 50px auto;
+            padding: 40px 30px;
+            background-color: #FFFFFF;
+            border-radius: 15px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .about-container h2 {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .about-container p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+
+        footer {
+            background-color: #00ABE4;
+            color: #FFFFFF;
+            text-align: center;
+            padding: 20px;
+            margin-top: 50px;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- NAVBAR -->
+    <nav>
+        <h2>Competitive Exam Portal</h2>
+        <div>
+            <a href="/">Home</a>
+            <a href="/faq">FAQs</a>
+            <a href="/login">Login</a>
+            <a href="/register">Register</a>
+        </div>
+    </nav>
+
+    <!-- ABOUT SECTION -->
+    <div class="about-container">
+        <h2>About Competitive Exam Portal</h2>
+        <p>
+            Competitive Exam Portal is an online platform designed to help students prepare for MHCET, JEE, and NEET.
+            Our portal provides curated study materials, practice exams, and guidance from experienced examiners to help
+            students maximize their performance in entrance exams.
+        </p>
+        <p>
+            Students can register for their specific course and access subject-wise study materials. Examiners can manage
+            question banks and provide personalized recommendations. Admins oversee the portal and manage users.
+        </p>
+        <p>
+            Our mission is to simplify exam preparation by providing a centralized platform where students can learn,
+            practice, and get feedback, ensuring they are well-prepared for their competitive exams.
+        </p>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        &copy; 2026 Competitive Exam Portal. All rights reserved.
+    </footer>
+</body>
+</html>

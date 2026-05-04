@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Give Feedback</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+
+body{
+margin:0;
+font-family:'Poppins',sans-serif;
+background:#eef3f9;
+}
+
+/* HEADER */
+
+header{
+background:#1e3c72;
+color:white;
+padding:20px;
+text-align:center;
+font-size:26px;
+font-weight:600;
+}
+
+/* FORM CONTAINER */
+
+.container{
+width:500px;
+margin:50px auto;
+background:white;
+padding:40px;
+border-radius:10px;
+box-shadow:0 5px 15px rgba(0,0,0,0.2);
+}
+
+/* LABEL */
+
+label{
+display:block;
+margin-bottom:6px;
+font-weight:500;
+}
+
+/* INPUTS */
+
+input,select,textarea{
+width:100%;
+padding:10px;
+margin-bottom:20px;
+border-radius:5px;
+border:1px solid #ccc;
+font-size:14px;
+}
+
+textarea{
+height:120px;
+resize:none;
+}
+
+/* BUTTON */
+
+button{
+width:100%;
+padding:12px;
+border:none;
+background:#1e3c72;
+color:white;
+font-size:16px;
+border-radius:6px;
+cursor:pointer;
+}
+
+button:hover{
+background:#16325c;
+}
+
+/* BACK LINK */
+
+.back{
+text-align:center;
+margin-top:20px;
+}
+
+.back a{
+text-decoration:none;
+color:#1e3c72;
+font-weight:500;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+Student Feedback
+</header>
+
+<div class="container">
+
+<form method="POST" action="{{ url_for('student.submit_feedback') }}">
+
+<label>Name</label>
+<input type="text" name="name" required>
+
+<label>Select Exam</label>
+<select name="exam" required>
+
+<option value="">Select Exam</option>
+<option value="JEE">JEE</option>
+<option value="MHT-CET">MHT-CET</option>
+<option value="NEET">NEET</option>
+
+</select>
+
+<label>Rating</label>
+<select name="rating" required>
+
+<option value="">Choose Rating</option>
+<option value="5">⭐⭐⭐⭐⭐ Excellent</option>
+<option value="4">⭐⭐⭐⭐ Very Good</option>
+<option value="3">⭐⭐⭐ Good</option>
+<option value="2">⭐⭐ Average</option>
+<option value="1">⭐ Poor</option>
+
+</select>
+
+<label>Your Feedback</label>
+
+<textarea name="message" placeholder="Write your feedback..." required></textarea>
+
+<button type="submit">Submit Feedback</button>
+
+</form>
+
+<div class="back">
+<a href="{{ url_for('student.dashboard') }}">⬅ Back to Dashboard</a>
+</div>
+
+</div>
+
+</body>
+</html>

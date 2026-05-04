@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | Competitive Exam Portal</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #E9F1FA;
+            color: #0D2B4F;
+        }
+
+        /* NAVBAR */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: #00ABE4;
+            padding: 15px 50px;
+        }
+
+        nav h2 {
+            color: #FFFFFF;
+            font-size: 1.8rem;
+        }
+
+        nav a {
+            color: #FFFFFF;
+            margin-left: 20px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: #E9F1FA;
+        }
+
+        /* DASHBOARD CARDS */
+        .dashboard-container {
+            max-width: 1200px;
+            margin: 40px auto;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+        }
+
+        .card {
+            background-color: #FFFFFF;
+            width: 280px;
+            border-radius: 15px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            text-align: center;
+            padding: 30px 20px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        }
+
+        .card h3 {
+            margin: 15px 0 10px 0;
+            font-size: 1.3rem;
+            color: #0D2B4F;
+        }
+
+        .card p {
+            font-size: 0.95rem;
+            color: #0D2B4F;
+        }
+
+        .card i {
+            font-size: 3rem;
+            color: #00ABE4;
+            margin-bottom: 15px;
+        }
+
+        .card a {
+            display: block;
+            color: inherit;
+            text-decoration: none;
+        }
+
+        /* Exam Highlights Section */
+        .exam-highlights {
+            max-width: 1200px;
+            margin: 50px auto;
+            text-align: center;
+        }
+
+        .exam-highlights h2 {
+            font-size: 1.8rem;
+            margin-bottom: 25px;
+            color: #0D2B4F;
+        }
+
+        .exam-images {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 25px;
+        }
+
+        .exam-images img {
+            width: 300px;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .exam-images img:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+        }
+
+        footer {
+            background-color: #00ABE4;
+            color: #FFFFFF;
+            text-align: center;
+            padding: 20px;
+            margin-top: 50px;
+            font-size: 0.9rem;
+        }
+    </style>
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- NAVBAR -->
+    <nav>
+        <h2>Admin Dashboard</h2>
+        <div>
+            <a href="/">Home</a>
+            <a href="/logout">Logout</a>
+        </div>
+    </nav>
+
+    <!-- DASHBOARD CARDS -->
+    <div class="dashboard-container">
+        <div class="card">
+            <a href="{{ url_for('admin.manage_students') }}">
+                <i class="fas fa-user-graduate"></i>
+                <h3>Manage Students</h3>
+                <!-- <p>Add, edit, or remove student accounts</p> -->
+            </a>
+        </div>
+
+        <div class="card">
+            <a href="{{ url_for('admin.manage_examiners') }}">
+                <i class="fas fa-chalkboard-teacher"></i>
+                <h3>Manage Examiners</h3>
+                <!-- <p>Add, edit, or remove examiner accounts</p> -->
+            </a>
+        </div>
+    </div>
+
+    <!-- EXAM HIGHLIGHTS -->
+    <div class="exam-highlights">
+        <h2>Exam Highlights</h2>
+        <div class="exam-images">
+            <img src="{{ url_for('static', filename='images/jee.jpg') }}" alt="JEE Exam">
+            <img src="{{ url_for('static', filename='images/mhcet.jpg') }}" alt="MHCET Exam">
+            <img src="{{ url_for('static', filename='images/neet.jpg') }}" alt="NEET Exam">
+        </div>
+    </div>
+
+    <footer>
+        &copy; 2026 Competitive Exam Portal. All rights reserved.
+    </footer>
+</body>
+</html>

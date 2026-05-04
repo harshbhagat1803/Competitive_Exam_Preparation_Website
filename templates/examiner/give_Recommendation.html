@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Give Recommendation</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+body{
+    font-family:'Poppins',sans-serif;
+    background:#f2f6fc;
+    margin:0;
+    padding:0;
+}
+
+header{
+    background:#1e3c72;
+    color:white;
+    padding:20px;
+    text-align:center;
+    font-size:26px;
+    font-weight:600;
+}
+
+.container{
+    max-width:600px;
+    margin:40px auto;
+    background:white;
+    padding:30px;
+    border-radius:12px;
+    box-shadow:0 5px 20px rgba(0,0,0,0.1);
+}
+
+h2{
+    text-align:center;
+    color:#1e3c72;
+    margin-bottom:30px;
+}
+
+form{
+    display:flex;
+    flex-direction:column;
+    gap:20px;
+}
+
+select, textarea, button{
+    width:100%;
+    padding:12px;
+    border-radius:8px;
+    border:1px solid #ccc;
+    font-size:16px;
+    font-family:'Poppins',sans-serif;
+}
+
+button{
+    background:#1e3c72;
+    color:white;
+    border:none;
+    cursor:pointer;
+    font-weight:600;
+    transition:0.3s;
+}
+
+button:hover{
+    background:#163d88;
+}
+
+.back{
+    text-align:center;
+    margin-top:20px;
+}
+
+.back a{
+    text-decoration:none;
+    color:#1e3c72;
+    font-weight:500;
+    font-size:16px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+Give Recommendation
+</header>
+
+<div class="container">
+
+<h2>Provide Recommendation to Student</h2>
+
+<form action="{{ url_for('examiner.submit_recommendation') }}" method="POST">
+    
+    <label for="student">Select Student:</label>
+    <select name="student_id" id="student" required>
+        <option value="">-- Select Student --</option>
+        {% for student in students %}
+        <option value="{{ student.id }}">{{ student.name }} ({{ student.email }})</option>
+        {% endfor %}
+    </select>
+
+    <label for="recommendation">Recommendation Message:</label>
+    <textarea name="recommendation" id="recommendation" rows="5" placeholder="Enter recommendation..." required></textarea>
+
+    <button type="submit">Submit Recommendation</button>
+</form>
+
+<div class="back">
+<a href="{{ url_for('examiner.dashboard') }}">⬅ Back to Dashboard</a>
+</div>
+
+</div>
+
+</body>
+</html>

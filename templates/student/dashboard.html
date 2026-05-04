@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Student Dashboard</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+body{
+    margin:0;
+    font-family:'Poppins',sans-serif;
+    background:#eef3f9;
+}
+
+/* HEADER */
+header{
+    background:#1e3c72;
+    color:white;
+    padding:20px;
+    text-align:center;
+    font-size:28px;
+    font-weight:600;
+}
+
+/* NAVBAR */
+.navbar{
+    display:flex;
+    justify-content:center;
+    gap:20px;
+    background:#2a5298;
+    padding:15px;
+}
+
+.navbar a{
+    text-decoration:none;
+    color:white;
+    padding:10px 18px;
+    border-radius:6px;
+    background:#3c6ed8;
+    transition:0.3s;
+    font-weight:500;
+}
+
+.navbar a:hover{
+    background:#163d88;
+}
+
+/* DASHBOARD GRID */
+
+.dashboard{
+    padding:40px;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:30px;
+}
+
+/* LINK WRAPPER */
+
+.exam-link{
+    text-decoration:none;
+    color:inherit;
+}
+
+/* EXAM CARD */
+
+.exam-card{
+    background:white;
+    border-radius:12px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.15);
+    overflow:hidden;
+    text-align:center;
+    transition:0.3s;
+}
+
+.exam-card:hover{
+    transform:translateY(-6px);
+}
+
+.exam-card img{
+    width:140px;
+    height:140px;
+    object-fit:cover;
+    border-radius:10px;
+    margin:15px 0 10px 0;
+}
+
+.exam-card h3{
+    margin:10px 0 5px 0;
+    color:#1e3c72;
+}
+
+.exam-card p{
+    font-size:14px;
+    color:#555;
+    padding:0 10px 15px 10px;
+    line-height:1.5;
+}
+
+/* FOOTER */
+
+footer{
+    text-align:center;
+    padding:15px;
+    background:#1e3c72;
+    color:white;
+    margin-top:40px;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+🎓 Student Dashboard
+</header>
+
+
+<!-- NAVBAR -->
+
+<div class="navbar">
+
+<a href="{{ url_for('student.dashboard') }}">Home</a>
+
+<a href="/student/lectures">Lectures</a>
+
+<a href="{{ url_for('student.question_banks') }}">
+View Question Banks
+</a>
+
+<a href="{{ url_for('student.take_exam') }}">
+Take Exam
+</a>
+
+
+<a href="{{ url_for('student.feedback') }}">
+Give Feedback
+</a>
+
+<a href="{{ url_for('student.recommendations') }}">
+View Recommendations
+</a>
+
+<a href="{{ url_for('auth.logout') }}">
+Logout
+</a>
+
+</div>
+
+
+<!-- DASHBOARD -->
+
+<div class="dashboard">
+
+<!-- JEE -->
+
+<a href="https://jeemain.nta.nic.in/" target="_blank" class="exam-link">
+<div class="exam-card">
+
+<img src="{{ url_for('static', filename='images/jee.jpg') }}">
+
+<div class="exam-content">
+
+<h3>JEE (Joint Entrance Examination)</h3>
+
+<p>
+JEE is a national level engineering entrance exam conducted
+for admission into prestigious institutes like IITs, NITs,
+and IIITs. It tests students in Physics, Chemistry,
+and Mathematics.
+</p>
+
+</div>
+</div>
+</a>
+
+
+
+<!-- MHT CET -->
+
+<a href="https://cetcell.mahacet.org/" target="_blank" class="exam-link">
+
+<div class="exam-card">
+
+<img src="{{ url_for('static', filename='images/mhcet.jpg') }}">
+
+<div class="exam-content">
+
+<h3>MHT-CET</h3>
+
+<p>
+MHT-CET is a state level entrance exam conducted by
+Maharashtra for admission into engineering, pharmacy,
+and agriculture courses in colleges across Maharashtra.
+</p>
+
+</div>
+</div>
+</a>
+
+
+
+<!-- NEET -->
+
+<a href="https://neet.nta.nic.in/" target="_blank" class="exam-link">
+
+<div class="exam-card">
+
+<img src="{{ url_for('static', filename='images/neet.jpg') }}">
+
+<div class="exam-content">
+
+<h3>NEET</h3>
+
+<p>
+NEET is the national entrance exam for students who want
+to pursue medical courses such as MBBS, BDS, and other
+medical programs in India.
+</p>
+
+</div>
+</div>
+</a>
+
+
+
+
+
+</div>
+
+
+<footer>
+
+© 2026 Competitive Exam Portal
+
+</footer>
+
+</body>
+</html>

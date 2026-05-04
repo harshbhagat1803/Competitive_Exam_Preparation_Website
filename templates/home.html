@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Competitive Exam Portal</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <style>
+        /* Light Blue + Bright Blue + White Theme */
+        body {
+            background-color: #E9F1FA; /* light blue */
+            color: #0D2B4F; /* dark blue text */
+            font-family: Arial, sans-serif;
+            margin: 0;
+        }
+
+        /* NAVBAR */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 50px;
+            background-color: #00ABE4; /* bright blue */
+        }
+
+        nav h2 {
+            color: #FFFFFF;
+            font-size: 1.8rem;
+        }
+
+        nav a {
+            color: #FFFFFF;
+            margin-left: 25px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: #E9F1FA; /* light blue highlight */
+        }
+
+        /* HERO SECTION */
+        .hero {
+            background: url('{{ url_for("static", filename="images/hero_banner.jpg") }}') no-repeat center center;
+            background-size: cover;
+            height: 400px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            flex-direction: column;
+        }
+
+        /* HERO TEXT IN BLACK */
+        .hero h1, .hero p {
+            color: #000000; /* black text */
+            text-shadow: none; /* remove shadow */
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+        }
+
+        /* EXAM CARDS */
+        .exam-cards {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            padding: 50px 20px;
+        }
+
+        .exam-card {
+            background-color: #FFFFFF; /* white */
+            color: #0D2B4F;
+            border-radius: 15px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            width: 250px;
+            text-align: center;
+            padding: 20px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .exam-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        }
+
+        .exam-card img {
+            width: 100%;
+            border-radius: 10px;
+            margin-bottom: 15px;
+        }
+
+        .exam-card h3 {
+            margin: 10px 0 5px 0;
+        }
+
+        .exam-card p {
+            font-size: 0.95rem;
+            color: #0D2B4F;
+        }
+
+        /* FOOTER */
+        footer {
+            background-color: #00ABE4; /* bright blue */
+            color: #FFFFFF;
+            text-align: center;
+            padding: 20px;
+            margin-top: 50px;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav>
+        <h2>PrepNation</h2>
+        <div>
+            <a href="/faq">FAQs</a>
+            <a href="/about">About Us</a>
+            <a href="/login">Login</a>
+            <a href="/register">Register</a>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <h1>Prepare for MHCET | JEE | NEET</h1>
+        <p>Your trusted platform for competitive exam preparation with practice tests & expert guidance</p>
+    </section>
+
+    <!-- EXAM CARDS -->
+    <section class="exam-cards">
+        <div class="exam-card">
+            <img src="{{ url_for('static', filename='images/mhcet.jpg') }}" alt="MHCET">
+            <h3>MHCET</h3>
+            <p>Engineering & Pharmacy Entrance Exam</p>
+        </div>
+        <div class="exam-card">
+            <img src="{{ url_for('static', filename='images/jee.jpg') }}" alt="JEE">
+            <h3>JEE</h3>
+            <p>Engineering Entrance Exam</p>
+        </div>
+        <div class="exam-card">
+            <img src="{{ url_for('static', filename='images/neet.jpg') }}" alt="NEET">
+            <h3>NEET</h3>
+            <p>Medical Entrance Exam</p>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        &copy; 2026 Competitive Exam Portal. All rights reserved.
+    </footer>
+
+</body>
+</html>

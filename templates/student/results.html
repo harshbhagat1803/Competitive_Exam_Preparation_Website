@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Result</title>
+
+<style>
+body{
+    font-family:Arial;
+    background:linear-gradient(135deg,#00c6ff,#0072ff);
+    color:#fff;
+    text-align:center;
+}
+
+.box{
+    background:#fff;
+    color:#333;
+    padding:40px;
+    margin:100px auto;
+    width:350px;
+    border-radius:15px;
+}
+
+h1{
+    color:#0072ff;
+}
+
+a{
+    text-decoration:none;
+    background:#0072ff;
+    color:#fff;
+    padding:10px 20px;
+    border-radius:8px;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="box">
+    <h1>🎉 Exam Submitted!</h1>
+
+    <p><b>You scored:</b></p>
+    <h2>{{ score }} / {{ total }}</h2>
+
+    <p><b>Exam:</b> {{ exam }}</p>
+    <p><b>Subject:</b> {{ subject }}</p>
+
+    <br>
+    <a href="{{ url_for('student.dashboard') }}">Back to Dashboard</a>
+</div>
+
+</body>
+</html>

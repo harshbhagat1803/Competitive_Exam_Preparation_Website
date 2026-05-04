@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Exam Test</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+    font-family: Arial;
+    background:#f5f6fa;
+    text-align:center;
+}
+.container{
+    width:60%;
+    margin:auto;
+    background:white;
+    padding:20px;
+    margin-top:30px;
+    border-radius:10px;
+}
+button{
+    padding:10px 20px;
+    margin:10px;
+    cursor:pointer;
+}
+.option{
+    display:block;
+    margin:10px;
+    padding:10px;
+    background:#eee;
+    border-radius:5px;
+    cursor:pointer;
+}
+.option:hover{
+    background:#dcdde1;
+}
+.timer{
+    font-size:18px;
+    color:red;
+}
+</style>
+
+</head>
+<body>
+
+<div class="container">
+
+    <h2>Exam Test</h2>
+
+    <div class="timer">Time Left: <span id="time">10:00</span></div>
+
+    <form id="examForm" method="POST" action="{{ url_for('student.submit_exam') }}">
+
+        <input type="hidden" name="exam" value="{{ exam }}">
+        <input type="hidden" name="subject" value="{{ subject }}">
+        <input type="hidden" name="question_ids" id="questionIds">
+
+        <div id="questionBox"></div>
+
+        <button type="button" id="prevBtn">Previous</button>
+        <button type="button" id="nextBtn">Next</button>
+
+        <!-- ✅ NORMAL SUBMIT -->
+        <button type="submit" id="submitBtn" style="display:none;">Submit</button>
+
+    </form>
+
+</div>
+
+<script>
+
+let questions = [];
+let currentIndex = 0;
+let answers = {};
+
+let timerInterval;
+let timeLeft = 600;
+
+// FETCH QUESTIONS
+fetch(`/student/fetch_questions?exam={{ exam }}&subject={{ subject }}`)
+.then(res => res.json())
+.then(data => {
+
+    questions = data;
+
+    document.getElementById("questionIds").value =
+        questions.map(q => q.id).join(",");
+
+    showQuestion();
+    startTimer();
+});
+
+// SHOW QUESTION
+function showQuestion(){
+
+    let q = questions[currentIndex];
+
+    let html = `
+        <h3>Q${currentIndex+1}: ${q.question}</h3>
+
+        <label class="option">
+            <input type="radio" name="q_${q.id}" value="A"> ${q.option_a}
+        </label>
+
+        <label class="option">
+            <input type="radio" name="q_${q.id}" value="B"> ${q.option_b}
+        </label>
+
+        <label class="option">
+            <input type="radio" name="q_${q.id}" value="C"> ${q.option_c}
+        </label>
+
+        <label class="option">
+            <input type="radio" name="q_${q.id}" value="D"> ${q.option_d}
+        </label>
+    `;
+
+    document.getElementById("questionBox").innerHTML = html;
+
+    // restore previous answer
+    if(answers["q_"+q.id]){
+        let selected = document.querySelector(
+            `input[name="q_${q.id}"][value="${answers["q_"+q.id]}"]`
+        );
+        if(selected) selected.checked = true;
+    }
+
+    // buttons
+    document.getElementById("prevBtn").style.display =
+        currentIndex === 0 ? "none" : "inline-block";
+
+    document.getElementById("nextBtn").style.display =
+        currentIndex === questions.length-1 ? "none" : "inline-block";
+
+    document.getElementById("submitBtn").style.display =
+        currentIndex === questions.length-1 ? "inline-block" : "none";
+}
+
+// SAVE ANSWER
+function saveAnswer(){
+
+    let qid = questions[currentIndex].id;
+
+    let selected = document.querySelector(`input[name="q_${qid}"]:checked`);
+
+    if(selected){
+        answers["q_"+qid] = selected.value;
+    }
+}
+
+// NEXT
+document.getElementById("nextBtn").onclick = function(){
+    saveAnswer();
+    currentIndex++;
+    showQuestion();
+};
+
+// PREVIOUS
+document.getElementById("prevBtn").onclick = function(){
+    saveAnswer();
+    currentIndex--;
+    showQuestion();
+};
+
+// TIMER
+function startTimer(){
+
+    timerInterval = setInterval(function(){
+
+        let minutes = Math.floor(timeLeft / 60);
+        let seconds = timeLeft % 60;
+
+        document.getElementById("time").innerText =
+            `${minutes}:${seconds < 10 ? '0'+seconds : seconds}`;
+
+        timeLeft--;
+
+        if(timeLeft < 0){
+            clearInterval(timerInterval);
+            alert("Time Up!");
+            document.getElementById("examForm").submit();
+        }
+
+    },1000);
+}
+
+</script>
+
+</body>
+</html>
